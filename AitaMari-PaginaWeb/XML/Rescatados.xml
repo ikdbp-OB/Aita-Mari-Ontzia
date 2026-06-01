@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/XSLT/Rescatados.xslt"?>
+<Rescatados>
+    <Rescatado>
+        <IDRescatado>RESC001</IDRescatado>
+        <NumPasaporte>PAS123456</NumPasaporte>
+        <Nombre>Juan</Nombre>
+        <Apellidos>Pérez Gómez</Apellidos>
+        <FecNac>1990-05-12</FecNac>
+        <Genero>Masculino</Genero>
+        <Pais>México</Pais>
+        <IDRescate>REC001</IDRescate>
+    </Rescatado>
+</Rescatados>

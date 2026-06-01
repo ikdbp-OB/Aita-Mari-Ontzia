@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aita Maria Ontzia - Rutas</title>
+    <link rel="stylesheet" href="/css/Diseño.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <body>
+    <nav id="navegacion">
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <a href="index.html" id="logo-link">
+            <img src="/imagenes/logo.png" alt="Logo" id="logo">
+        </a>
+
+        <div class="enlaces">
+            <a href="index.html">Inicio</a>
+            <a href="Nosotros.html">¿Quiénes somos?</a>
+            <a href="Rutas.html">Rutas</a>
+            <a href="Donaciones.html">Donaciones</a>
+            <a href="Contactos.html">Contactos</a>
+            <a href="login.html" class="mobile-login">Iniciar sesión</a>
+        </div>
+        <a href="login.html" class="login desktop-login">Iniciar sesión</a>
+    </nav>
+    <div id="lista"></div>
+    <button class="cuestionario_button" onclick="cargarDatos()">Cargar datos</button>
+    <button class="cuestionario_button" onclick="insertarDatos()">Insertar datos</button>
+    <button class="cuestionario_button" onclick="actualizarDatos('RUT002')">Actualizar datos</button>
+    <button class="cuestionario_button" onclick="eliminar('RUT012')">Eliminar datos</button>
+    <br>
+<script>
+
+const urlBase = "http://localhost:8055/items/ruta";
+const token = "t6qWCxeMMZy_3Q0VycK9Hnkz07338waT";
+
+/* ------------------ READ ------------------ */
+async function cargarDatos() {
+    try {
+        const respuesta = await fetch(urlBase, {
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!respuesta.ok) {
+            const error = await respuesta.json();
+            throw new Error("Error API: " + respuesta.status + " " + error.errors[0].message);
+        }
+
+        const datos = await respuesta.json();
+
+        let html = "<ul>";
+
+        datos.data.forEach(ruta => {
+            html += `<li>
+                ${ruta.IDRuta} - ${ruta.Nombre} - ${ruta.FechaInicio} - ${ruta.FechaFin} - ${ruta.IDBarco}
+            </li>`;
+        });
+
+        html += "</ul>";
+
+        document.getElementById("lista").innerHTML = html;
+
+    } catch (error) {
+        alert(error);
+    }
+}
+
+/* ------------------ CREATE ------------------ */
+async function insertarDatos() {
+    try {
+        const res = await fetch(urlBase, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                IDRuta: "RUT012",
+                Nombre: "Misión Central 2026-04",
+                FechaInicio: "2026-04-02",
+                FechaFin: "2026-04-17",
+                IDBarco: "BAR004"
+            })
+        });
+
+        if (!res.ok) {
+            const error = await res.json();
+            throw new Error("Error API: " + res.status + " " + error.errors[0].message);
+        }
+
+        alert("Insertado correctamente");
+
+    } catch (error) {
+        alert(error);
+    }
+}
+
+/* ------------------ UPDATE ------------------ */
+async function actualizarDatos(IDRuta) {
+    try {
+        const res = await fetch(`${urlBase}/${IDRuta}`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                Nombre: "Misión Mediterráneo 2025-03"
+            })
+        });
+
+        if (!res.ok) {
+            const error = await res.json();
+            throw new Error("Error API: " + res.status + " " + error.errors[0].message);
+        }
+
+        alert("Actualizado correctamente");
+
+    } catch (error) {
+        alert(error);
+    }
+}
+
+/* ------------------ DELETE ------------------ */
+async function eliminar(IDRuta) {
+    try {
+        const res = await fetch(`${urlBase}/${IDRuta}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!res.ok) {
+            const error = await res.json();
+            throw new Error("Error API: " + res.status + " " + error.errors[0].message);
+        }
+
+        alert("La ruta se ha borrado con éxito");
+
+    } catch (error) {
+        alert(error);
+    }
+}
+
+</script>
+</body>
+</html>
